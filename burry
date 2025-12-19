@@ -1,0 +1,16 @@
+-- Fish It Mobile Script
+local player = game.Players.LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+
+task.spawn(function()
+    while task.wait(1) do
+        local tool = char:FindFirstChildOfClass("Tool")
+        if tool and tool:FindFirstChild("Cast") then
+            tool.Cast:FireServer()
+            task.wait(0.8)
+            if tool:FindFirstChild("Reel") then
+                tool.Reel:FireServer(true)
+            end
+        end
+    end
+end)
